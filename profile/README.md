@@ -1,34 +1,38 @@
-## NumDetect
+# NumDetect
 
-**Asynchronous bulk phone-number enrichment.**
+See which apps a phone number or email address uses — WhatsApp, Telegram, Facebook and 20+ more — one at a time in real time, or as mixed-country bulk lists.
 
-Upload a phone-number list, pick one product and one country, and download a structured result file when the task finishes. NumDetect is a bulk workflow — there is no real-time single-number endpoint.
+[**Website**](https://numdetect.com) · [**API documentation**](https://numdetect.com/docs/) · [**Pricing**](https://numdetect.com/pricing/) · [**Get an API key**](https://dashboard.numdetect.com/register?utm_source=github&utm_medium=referral&utm_campaign=numdetect_profile)
 
-[**Website**](https://numdetect.com) · [**API documentation**](https://numdetect.com/api-docs) · [**Pricing**](https://numdetect.com/pricing) · [**Get an API key**](https://numdetect.com/register)
+## Official example repositories
 
-### Official API example repositories
+Each repository has an OpenAPI contract, `product.json`, `llms.txt` and runnable clients in Python, Node.js, Go, Java, C#, PHP and Shell.
 
-One repository per product, each mirroring its own product page.
+| Repository | Product IDs | Checks |
+|---|---|---|
+| **[WhatsApp](https://github.com/numdetect/whatsapp-number-checker-api)** | `whatsapp`, `whatsapp_business`, `whatsapp_active`, `whatsapp_profile` | Single + bulk |
+| **[Telegram](https://github.com/numdetect/telegram-number-checker-api)** | `telegram`, `telegram_active`, `telegram_profile` | Single + bulk |
+| **[iMessage and RCS](https://github.com/numdetect/imessage-rcs-checker-api)** | `imessage`, `rcs` | Bulk only |
+| **[Viber](https://github.com/numdetect/viber-number-checker-api)** | `viber` | Single + bulk |
+| **[Zalo](https://github.com/numdetect/zalo-number-checker-api)** | `zalo` | Single + bulk |
+| **[Facebook](https://github.com/numdetect/facebook-account-checker-api)** | `facebook`, `facebook_email` | Single + bulk |
+| **[Instagram](https://github.com/numdetect/instagram-account-checker-api)** | `instagram`, `instagram_email` | Single + bulk |
+| **[Threads](https://github.com/numdetect/threads-account-checker-api)** | `threads` | Single + bulk |
+| **[X](https://github.com/numdetect/x-account-checker-api)** | `twitter` | Single + bulk |
+| **[VK](https://github.com/numdetect/vk-account-checker-api)** | `vk` | Single + bulk |
+| **[Apple](https://github.com/numdetect/apple-account-checker-api)** | `apple`, `apple_email` | Single + bulk |
+| **[Amazon](https://github.com/numdetect/amazon-account-checker-api)** | `amazon` | Single + bulk |
+| **[Microsoft](https://github.com/numdetect/microsoft-account-checker-api)** | `microsoft` | Single + bulk |
+| **[Netflix](https://github.com/numdetect/netflix-account-checker-api)** | `netflix`, `netflix_email` | Single + bulk |
+| **[Spotify](https://github.com/numdetect/spotify-email-checker-api)** | `spotify_email` | Single + bulk |
+| [numdetect-resources](https://github.com/numdetect/numdetect-resources) | — | Technical notes, guides and announcements |
 
-| Repository | Shape | Product code | Contents |
-|---|---|---|---|
-| **[Bulk Number Activity](https://github.com/numdetect/phone-bulk-activity-api)** | Bulk (async) | `number_activity_batch` | Input: phone · OpenAPI contract, `product.json`, `llms.txt`, examples in 7 languages |
-| **[Bulk Global Carrier Lookup](https://github.com/numdetect/phone-bulk-carrier-api)** | Bulk (async) | `global_carrier_batch` | Input: phone · OpenAPI contract, `product.json`, `llms.txt`, examples in 7 languages |
-| **[Bulk E-commerce Active](https://github.com/numdetect/phone-bulk-ecommerce-api)** | Bulk (async) | `number_ecommerce_batch` | Input: phone · OpenAPI contract, `product.json`, `llms.txt`, examples in 7 languages |
-| **[Bulk High-Value Users](https://github.com/numdetect/phone-bulk-high-value-api)** | Bulk (async) | `number_high_value_batch` | Input: phone · OpenAPI contract, `product.json`, `llms.txt`, examples in 7 languages |
-| **[Bulk Phone Number Validation](https://github.com/numdetect/phone-bulk-validation-api)** | Bulk (async) | `number_validation_batch` | Input: phone · OpenAPI contract, `product.json`, `llms.txt`, examples in 7 languages |
-| [numdetect-resources](https://github.com/numdetect/numdetect-resources) | — | — | Technical notes, guides and announcements |
+## How the API works
 
-Every example repository carries a machine-readable `product.json`, an `llms.txt` summary for AI clients, an OpenAPI 3.0 contract, and runnable examples in Python, Node.js, Go, Java, C#, PHP and Shell. All request paths, response fields and limits are taken from the live product pages and the published API documentation.
+- Base URL `https://api.numdetect.com`, header `Authorization: Bearer <key>`. `GET /api/v1/products` lists what is on sale now.
+- **Single:** `POST /api/v1/checks` with one phone number or email and several product IDs; answers come back in the response.
+- **Bulk:** `POST /api/v1/bulk-jobs` uploads a CSV (mixed countries are grouped automatically); follow `GET /api/v1/bulk-jobs/{id}` or a webhook, then download one `result.csv`.
 
-### Bulk only
+Prices are on the [pricing page](https://numdetect.com/pricing/); the repositories do not hard-code them.
 
-`POST /api/v1/bulk-tasks` takes a `.txt`/`.csv` file of 500–100,000 numbers, returns a task id immediately, and produces a downloadable result file. There is **no realtime single-number endpoint** on this brand — a task is the product. One task carries one product and one country. Poll no more often than once every 30 seconds.
-
-### One key, one balance
-
-Every product on NumDetect uses the same API key, the same `X-API-Key` header and the same `code` / `msg` / `data` envelope, and draws from the same account balance.
-
-### Responsible use
-
-Results are **point-in-time signals**: they describe what a provider reported at the moment of the check. They are not identity verification, not proof of ownership, and not permission to contact anyone. Use the API only for identifiers you are authorized to process, and comply with applicable privacy laws and platform terms. Third-party trademarks belong to their respective owners; no affiliation or endorsement is implied.
+*Last reviewed: 2026-11-30.*
